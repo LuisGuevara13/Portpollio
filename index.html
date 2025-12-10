@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Portfolio</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="login.css" />
+  <script src="https://kit.fontawesome.com/a2e0e6c6f5.js" crossorigin="anonymous"></script>
+
+</head>
+
+<body>
+  <header>
+    <h1>My Portfolio</h1>
+    <nav>
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#news">News</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <div class="login-button">
+        <button id="loginBtn" aria-label="Open login form">Login</button>
+      </div>
+    </nav>
+    <button id="theme-toggle"><i class="fas fa-moon"></i></button>
+  </header>
+
+  <section id="about">
+    <h2>About Me</h2>
+    <img id="aboutPhoto" alt="About Me Photo" class="about-img" />
+    <p id="aboutDescription" class="about-description"></p>
+
+
+
+
+    <button id="aboutEditBtn" style="display:none">Edit</button>
+    <div id="aboutActionButtons" style="display: none;">
+      <button id="aboutSaveBtn">Save</button>
+      <button id="aboutCancelBtn">Cancel</button>
+    </div>
+  </section>
+
+
+
+  <section id="projects">
+    <h2>All Projects</h2>
+    <div class="project-grid" id="projectsContainer">
+      <!-- Project cards will be injected here -->
+    </div>
+
+    <button id="projectsEditBtn" style="display:none">Edit</button>
+    <div id="projectsActionButtons" style="display: none;">
+
+      <button id="projectsSaveBtn">Save</button>
+      <button id="projectsCancelBtn">Cancel</button>
+    </div>
+
+  </section>
+
+
+  <section id="news">
+    <h2>Latest Tech News</h2>
+    <div id="news-container" class="news-grid">
+      <p>Loading news...</p>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>Contact Me</h2>
+    <p>Email - <a href="mailto:luismiguel.guevara@email.lcup.edu.ph">luismiguel.guevara@email.lcup.edu.ph</a></p>
+    <p>Contact Number - <a href="mailto:09186608365">09186608365</a></p>
+  </section>
+
+
+  <footer>
+    <p>© 2025 My Portfolio. All rights reserved.</p>
+  </footer>
+
+  <div id="loginOverlay" class="login-overlay hidden">
+    <div class="login-container" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+      <button id="closeLogin" class="close-btn" aria-label="Close login form">&times;</button>
+      <h2 id="loginTitle">Login</h2>
+      <form id="loginForm">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" placeholder="you@example.com" required />
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" placeholder="••••••••" required />
+        <button type="submit" class="submit-btn">Log In</button>
+      </form>
+    </div>
+  </div>
+
+
+
+
+
+
+
+  <script>
+
+
+    const toggleBtn = document.getElementById('theme-toggle');
+    const body = document.body;
+    const icon = toggleBtn.querySelector('i');
+
+    if (localStorage.getItem('theme') === 'dark') {
+      body.classList.add('dark-mode');
+      icon.classList.replace('fa-moon', 'fa-sun');
+    }
+
+    toggleBtn.addEventListener('click', () => {
+      body.classList.toggle('dark-mode');
+      if (body.classList.contains('dark-mode')) {
+        icon.classList.replace('fa-moon', 'fa-sun');
+        localStorage.setItem('theme', 'dark');
+      } else {
+        icon.classList.replace('fa-sun', 'fa-moon');
+        localStorage.setItem('theme', 'light');
+      }
+    });
+  </script>
+  <script>
+
+    const newsContainer = document.getElementById('news-container');
+    const apiKey = 'c9ad977d2d7f4a67a97d49dab5396df4';
+    const apiUrl = `https://newsapi.org/v2/top-headlines?category=technology&language=en&pageSize=3&apiKey=${apiKey}`;
+
+    fetch(apiUrl)
+      .then(response => response.json())
+      .then(data => {
+        newsContainer.innerHTML = '';
+        data.articles.slice(0, 3).forEach(article => {
+          const newsItem = document.createElement('div');
+          newsItem.classList.add('news-card');
+          newsItem.innerHTML = `
+            <a href="${article.url}" target="_blank">
+              <img class = "news-pic" src="${article.urlToImage || 'https://via.placeholder.com/300x200'}" alt="${article.title}">
+              <h3>${article.title}</h3>
+              <p>${article.description || ''}</p>
+            </a>
+          `;
+          newsContainer.appendChild(newsItem);
+        });
+      })
+      .catch(() => {
+        newsContainer.innerHTML = '<p>Failed to load news. Please try again later.</p>';
+      });
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="about.js" defer></script>
+  <script src="projects.js" defer></script>
+
+
+  <script src="login.js" defer></script>
+</body>
+
+</html>

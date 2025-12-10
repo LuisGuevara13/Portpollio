@@ -1,0 +1,137 @@
+/* Global box-sizing */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+/* Overlay covering full screen */
+.login-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+
+  background: rgba(0, 0, 0, 0.75); /* translucent light pink */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  z-index: 9999; /* above all */
+}
+
+/* Container */
+.login-container {
+  background: white;
+  padding: 30px 35px;
+  border-radius: 12px;
+  box-shadow: 0 5px 20px rgba(255, 105, 180, 0.3);
+  max-width: 400px;
+  width: 90%;
+  min-width: 280px; /* safe fallback for small screens */
+  position: relative;
+
+  font-family: Arial, sans-serif;
+}
+
+/* Close button in top-right */
+.close-btn {
+  position: absolute;
+  top: 12px;
+  right: 15px;
+  background: none;
+  border: none;
+  font-size: 28px;
+  color: #cc3366;
+  cursor: pointer;
+  font-weight: bold;
+  line-height: 1;
+  transition: color 0.3s ease;
+  user-select: none; /* prevent accidental text selection */
+}
+
+.close-btn:hover,
+.close-btn:focus {
+  color: #880e4f;
+  outline: none;
+}
+
+/* Form styles */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  font-family: Arial, sans-serif;
+}
+
+form label {
+  font-weight: 600;
+  color: #cc3366;
+  margin-bottom: 4px;
+}
+
+form input {
+  padding: 10px 12px;
+  font-size: 16px;
+  border: 1.8px solid #f8bbd0;
+  border-radius: 6px;
+  transition: border-color 0.3s ease;
+  font-family: inherit;
+}
+
+form input:focus {
+  border-color: #cc3366;
+  outline: none;
+}
+
+/* Submit button */
+.submit-btn {
+  padding: 12px;
+  font-size: 16px;
+  font-weight: 700;
+  border-radius: 6px;
+  border: none;
+  background-color: #cc3366;
+  color: #fff;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  font-family: inherit;
+}
+
+.submit-btn:hover,
+.submit-btn:focus {
+  background-color: #880e4f;
+  outline: none;
+}
+
+/* Hidden class to hide the overlay */
+.hidden {
+  display: none !important;
+}
+.login-button {
+  position: absolute;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.login-button button {
+  font-weight: 700;
+  color: #cc3366;
+  background-color: transparent;
+  border: 2px solid #cc3366;
+  padding: 8px 16px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-size: 16px;
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+  display: inline-block;
+}
+
+.login-button button:hover,
+.login-button button:focus {
+  background-color: #cc3366;
+  color: #fff;
+  border-color: #cc3366;
+  cursor: pointer;
+  outline: none;
+}

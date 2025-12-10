@@ -1,0 +1,419 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  line-height: 1.6;
+  background: linear-gradient(135deg, #3b0000, #8b0000, #510000);
+  background-size: 300% 300%;
+  animation: gradientShift 12s ease infinite;
+  color: #fff;
+  transition: background 0.3s, color 0.3s;
+  text-shadow: 0 0 4px rgba(255, 255, 255, 0.2);
+}
+
+@keyframes gradientShift {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  background: rgba(50, 0, 0, 0.85);
+  color: #fff;
+  backdrop-filter: blur(4px);
+}
+
+header h1 {
+  font-size: 1.5rem;
+  color: #fff;
+  white-space: nowrap;
+  overflow: hidden;
+  border-right: 2px solid #fff;
+  width: 0;
+  animation: typing 2.5s steps(25) forwards, blink 0.7s step-end infinite;
+}
+
+@keyframes typing {
+  from {
+    width: 0;
+  }
+
+  to {
+    width: 240px;
+  }
+}
+
+@keyframes blink {
+  50% {
+    border-color: transparent;
+  }
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 1rem;
+}
+
+nav a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 500;
+  text-shadow: 0 0 3px rgba(255, 255, 255, 0.2);
+}
+
+nav a:hover {
+  text-decoration: underline;
+}
+
+#theme-toggle {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+
+section {
+  padding: 3rem 2rem;
+  max-width: 1000px;
+  margin: 0 auto;
+  opacity: 0;
+  animation: fadeIn 0.8s ease-out forwards;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+section h2 {
+  margin-bottom: 1.5rem;
+  color: #fff;
+  text-shadow: 0 0 6px rgba(255, 255, 255, 0.25);
+}
+
+p {
+  margin-bottom: 1rem;
+  color: #fff;
+  text-shadow: 0 0 4px rgba(255, 255, 255, 0.3);
+}
+
+.btn,
+.back-btn {
+  margin-top: 10px;
+  display: inline-block;
+  background: #a00000;
+  color: white;
+  padding: 0.6rem 1.2rem;
+  text-decoration: none;
+  border-radius: 6px;
+  transition: background 0.3s, transform 0.2s;
+  box-shadow: 0 0 6px rgba(255, 255, 255, 0.15);
+}
+
+.btn:hover,
+.back-btn:hover {
+  background: #8a0000;
+  animation: pulse 0.4s ease;
+  transform: translateY(-2px);
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.06);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.5rem;
+}
+
+.project-card {
+  background: rgba(255, 255, 255, 0.15);
+  padding: 1.5rem;
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.1);
+  text-align: center;
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+  transition: transform 0.3s, box-shadow 0.3s;
+  backdrop-filter: blur(3px);
+}
+
+.project-card:hover {
+  transform: translateY(-6px) scale(1.03);
+  box-shadow: 0 0 18px rgba(255, 255, 255, 0.25);
+}
+
+.about-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  align-items: center;
+}
+
+.profile-img {
+  width: 180px;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 0 12px rgba(255, 255, 255, 0.25);
+}
+
+.about-text {
+  flex: 1;
+  color: #fff;
+  text-shadow: 0 0 4px rgba(255, 255, 255, 0.3);
+}
+
+.skills ul {
+  list-style: square;
+  margin-left: 2rem;
+  color: #fff;
+  margin-top: 10px;
+  font-size: 20px;
+}
+
+.news-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1rem;
+}
+
+.news-card {
+  background: rgba(255, 255, 255, 0.15);
+  padding: 1rem;
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.15);
+  color: #fff;
+  backdrop-filter: blur(3px);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.news-card:hover {
+  transform: translateY(-6px) scale(1.03);
+  box-shadow: 0 0 18px rgba(255, 255, 255, 0.25);
+}
+
+.news-card h3 {
+  color: #fff;
+  text-shadow: 0 0 4px rgba(255, 255, 255, 0.3);
+}
+
+.news-card a {
+  text-decoration: none;
+  color: #fff;
+  text-shadow: 0 0 4px rgba(255, 255, 255, 0.2);
+}
+
+footer {
+  background: rgba(60, 0, 0, 0.85);
+  color: white;
+  text-align: center;
+  padding: 1rem;
+  margin-top: 2rem;
+  backdrop-filter: blur(4px);
+}
+
+.dark-mode {
+  background: linear-gradient(135deg, #200000, #510000, #3b0000);
+  background-size: 300% 300%;
+  animation: gradientShift 12s ease infinite;
+  color: #fff;
+}
+
+.dark-mode header {
+  background: rgba(20, 0, 0, 0.85);
+}
+
+.dark-mode footer {
+  background: rgba(25, 0, 0, 0.85);
+}
+
+.dark-mode .project-card,
+.dark-mode .news-card {
+  background: rgba(255, 255, 255, 0.15);
+  color: #fff;
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.15);
+}
+
+.dark-mode a {
+  color: #fff;
+}
+
+@media (max-width: 600px) {
+  nav ul {
+    flex-direction: column;
+    align-items: center;
+  }
+}
+
+.news-pic {
+  width: 100%;
+  max-height: 500px;
+}
+
+.about-img {
+  width: 420px;
+  height: auto;
+  border-radius: 36px;
+  display: block;
+  box-shadow: 0 0 12px rgba(255, 255, 255, 0.25);
+}
+
+.project-card img {
+  width: 200px;
+  height: auto;
+  margin-bottom: 20px;
+}
+
+.hello {
+  margin-top: 10px;
+  font-size: 20px;
+}
+
+.Hi {
+  margin-top: 10px;
+  font-size: 20px;
+}
+
+
+/* Container grid for project cards/items */
+#projectsContainer {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+  padding: 1rem;
+}
+
+/* Each project card container */
+.project-item {
+  background-color: #fff;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 1rem;
+  box-shadow: 0 2px 6px rgb(0 0 0 / 0.1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Wrapper for the image and overlay */
+.photo-wrapper {
+  width: 100%;
+  position: relative;
+  cursor: default;
+  /* changes to pointer in edit mode */
+  border-radius: 6px;
+  overflow: hidden;
+  margin-bottom: 1rem;
+}
+
+/* Project image */
+.photo-wrapper img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 6px;
+  object-fit: cover;
+}
+
+/* Overlay text on image - shows project name or 'Update Photo' in edit mode */
+.project-overlay {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  color: #fff;
+  font-weight: 600;
+  padding: 0.5rem 1rem;
+  text-align: center;
+  font-size: 1rem;
+  user-select: none;
+}
+
+/* Container for editable inputs shown in edit mode */
+.project-inputs-container {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+/* Text input for project name */
+.project-name-input {
+  width: 100%;
+  padding: 0.5rem;
+  font-size: 1rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  outline-offset: 2px;
+  transition: border-color 0.2s ease;
+}
+
+.project-name-input:focus {
+  border-color: #0077ff;
+}
+
+/* Buttons container */
+#projectsActionButtons {
+  margin-top: 1rem;
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+
+/* Edit/Save/Cancel buttons */
+#projectsActionButtons button {
+  padding: 0.6rem 1.2rem;
+  background-color: #0077ff;
+  border: none;
+  border-radius: 4px;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+#projectsActionButtons button:hover:not(:disabled) {
+  background-color: #0056b3;
+}
+
+#projectsActionButtons button:disabled {
+  background-color: #ccc;
+  cursor: not-allowed;
+}
