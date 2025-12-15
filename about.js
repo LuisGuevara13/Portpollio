@@ -5,17 +5,21 @@ const supabaseClient = supabase.createClient(supabaseUrl, supabaseKey);
 
 document.addEventListener('DOMContentLoaded', async () => {
     const photoElem = document.getElementById('aboutPhoto');
-    let descElem = document.getElementById('aboutDescription'); // Changed from const to let
-    const editBtn = document.getElementById('aboutEditBtn'); // Assumes you add this to HTML
-    const saveBtn = document.getElementById('aboutSaveBtn'); // Assumes you add this to HTML
-    const cancelBtn = document.getElementById('aboutCancelBtn'); // Assumes you add this to HTML
-    const actionButtons = document.getElementById('aboutActionButtons'); // Assumes you add this to HTML
+    const descElem = document.getElementById('aboutDescription');
+    const editBtn = document.getElementById('aboutEditBtn');
+    const saveBtn = document.getElementById('aboutSaveBtn');
+    const cancelBtn = document.getElementById('aboutCancelBtn');
+    const actionButtons = document.getElementById('aboutActionButtons');
+    const photoWrapper = document.querySelector('.photo-wrapper');
+    const aboutOverlay = document.querySelector('.about-overlay');
+    const aboutInputsContainer = document.querySelector('.about-inputs-container');
+    const aboutPhotoInput = document.getElementById('aboutPhotoInput');
+    const aboutDescriptionInput = document.getElementById('aboutDescriptionInput');
 
-    let originalData = {}; // To store original data for cancel
-    let isEditMode = false;
+    let originalData = {}; 
     let uploadingFile = null;
 
-    // Load About Me data
+   
     async function loadAboutData() {
         try {
             const { data, error } = await supabaseClient
@@ -49,7 +53,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                 return;
             }
 
-            // Get public URL for photo from storage
+            
             const { data: urlData, error: urlError } = supabaseClient
                 .storage
                 .from('Media')
@@ -72,26 +76,21 @@ document.addEventListener('DOMContentLoaded', async () => {
         }
     }
 
-    // Enter edit mode
+    
     function enterEditMode() {
-        isEditMode = true;
+        
+        photoWrapper.style.display = 'none';
+        descElem.style.display = 'none';
+        
+        aboutInputsContainer.style.display = 'flex';
         actionButtons.style.display = 'flex';
+        editBtn.style.display = 'none';
 
-        // Replace description with editable textarea
-        const textarea = document.createElement('textarea');
-        textarea.value = descElem.textContent;
-        textarea.className = 'about-description-edit';
-        descElem.replaceWith(textarea);
-        descElem = textarea; // Update reference
+        
+        aboutDescriptionInput.value = descElem.textContent;
 
-        // Add file input for photo
-        const photoInput = document.createElement('input');
-        photoInput.type = 'file';
-        photoInput.accept = 'image/*';
-        photoInput.style.display = 'block';
-        photoElem.insertAdjacentElement('afterend', photoInput);
-
-        photoInput.addEventListener('change', (e) => {
+        
+        aboutPhotoInput.addEventListener('change', (e) => {
             if (e.target.files.length > 0) {
                 uploadingFile = e.target.files[0];
                 const reader = new FileReader();
@@ -101,17 +100,22 @@ document.addEventListener('DOMContentLoaded', async () => {
         });
     }
 
-    // Exit edit mode and reload
-    async function exitEditMode() {
-        isEditMode = false;
+    
+    function exitEditMode() {
+        
+        photoWrapper.style.display = 'block';
+        descElem.style.display = 'block';
+        
+        aboutInputsContainer.style.display = 'none';
         actionButtons.style.display = 'none';
+        editBtn.style.display = 'inline-block';
         uploadingFile = null;
-        await loadAboutData(); // Reload to reset UI
     }
 
-    // Save edits
+   
     async function saveEdits() {
-        const newDescription = descElem.value.trim();
+        const newDescription = aboutDescriptionInput.value.trim();
+
         if (!newDescription) {
             alert('Description cannot be empty.');
             return false;
@@ -137,23 +141,30 @@ document.addEventListener('DOMContentLoaded', async () => {
             return false;
         }
 
+        
+        originalData.photoURL = photoFileName;
+        originalData.description = newDescription;
+
         alert('About Me updated successfully!');
         return true;
     }
 
-    // Attach event listeners
+    
     editBtn.addEventListener('click', enterEditMode);
     saveBtn.addEventListener('click', async () => {
-        if (await saveEdits()) await exitEditMode();
+        if (await saveEdits()) {
+            await loadAboutData(); 
+            exitEditMode();
+        }
     });
     cancelBtn.addEventListener('click', exitEditMode);
 
-    // Initial load
+   
     await loadAboutData();
 
-    // Check authentication and show edit button
+   
     const { data: { user } } = await supabaseClient.auth.getUser();
     if (user) {
-        editBtn.style.display = 'block';
+        editBtn.style.display = 'inline-block';
     }
 });

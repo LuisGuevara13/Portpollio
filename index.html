@@ -21,25 +21,33 @@
         <li><a href="#news">News</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
-      <div class="login-button">
-        <button id="loginBtn" aria-label="Open login form">Login</button>
-      </div>
     </nav>
+    <button id="logoutBtn" style="display:none">Logout</button>
     <button id="theme-toggle"><i class="fas fa-moon"></i></button>
   </header>
 
   <section id="about">
     <h2>About Me</h2>
-    <img id="aboutPhoto" alt="About Me Photo" class="about-img" />
-    <p id="aboutDescription" class="about-description"></p>
+    <div class="about-container">
+      
+      <div class="photo-wrapper">
+        <img id="aboutPhoto" alt="About Me Photo" class="about-img" />
+        
+        <div class="about-overlay" style="display: none;">Update Photo</div>
+      </div>
+      
+      <div class="about-inputs-container" style="display: none;">
+        <input type="file" id="aboutPhotoInput" accept="image/*" class="about-photo-input" />
+        <textarea id="aboutDescriptionInput" placeholder="Description" class="about-description-input"></textarea>
+      </div>
+      
+      <p id="aboutDescription" class="about-description"></p>
+    </div>
 
-
-
-
-    <button id="aboutEditBtn" style="display:none">Edit</button>
+    <button id="aboutEditBtn" class="btn" style="display:none">Edit</button>
     <div id="aboutActionButtons" style="display: none;">
-      <button id="aboutSaveBtn">Save</button>
-      <button id="aboutCancelBtn">Cancel</button>
+      <button id="aboutSaveBtn" class="btn">Save</button>
+      <button id="aboutCancelBtn" class="btn">Cancel</button>
     </div>
   </section>
 
@@ -48,14 +56,14 @@
   <section id="projects">
     <h2>All Projects</h2>
     <div class="project-grid" id="projectsContainer">
-      <!-- Project cards will be injected here -->
+      
     </div>
 
-    <button id="projectsEditBtn" style="display:none">Edit</button>
+    <button id="projectsEditBtn" class="btn" style="display:none">Edit</button>
     <div id="projectsActionButtons" style="display: none;">
 
-      <button id="projectsSaveBtn">Save</button>
-      <button id="projectsCancelBtn">Cancel</button>
+      <button id="projectsSaveBtn" class="btn">Save</button>
+      <button id="projectsCancelBtn" class="btn">Cancel</button>
     </div>
 
   </section>
@@ -148,6 +156,16 @@
       .catch(() => {
         newsContainer.innerHTML = '<p>Failed to load news. Please try again later.</p>';
       });
+  </script>
+  <script>
+    
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'F12') {
+        event.preventDefault(); 
+        const overlay = document.getElementById('loginOverlay');
+        overlay.classList.remove('hidden');
+      }
+    });
   </script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="about.js" defer></script>

@@ -10,7 +10,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   let uploadingFileMap = {};
   let isEditMode = false;
 
-  // Load projects and render DOM
+  
   async function loadProjects() {
     const { data, error } = await supabaseClient
       .from('projects')
@@ -34,7 +34,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     for (const project of projects) {
       const { id, project_name, photoURL } = project;
 
-      // Defensive: get public URL only if photoURL exists
+      
       let imgSrc = '';
       if (photoURL) {
         const { data: urlData, error: urlError } = supabaseClient.storage.from('Media').getPublicUrl(photoURL);
@@ -81,12 +81,12 @@ document.addEventListener('DOMContentLoaded', async () => {
       card.appendChild(inputsContainer);
       container.appendChild(card);
 
-      // Clicking photo opens file input dialog in edit mode
+      
       photoWrapper.addEventListener('click', () => {
         if (isEditMode) photoInput.click();
       });
 
-      // Preview selected image immediately
+      
       photoInput.addEventListener('change', (e) => {
         if (e.target.files.length > 0) {
           uploadingFileMap[id] = e.target.files[0];
@@ -98,7 +98,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
   }
 
-  // Show editable UI elements and allow editing
+ 
   async function enterEditMode() {
     isEditMode = true;
     actionButtons.style.display = 'flex';
@@ -107,7 +107,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     container.querySelectorAll('.photo-wrapper').forEach(w => w.style.cursor = 'pointer');
   }
 
-  // Reset UI and reload data when edit cancelled
+  
   async function exitEditMode() {
     isEditMode = false;
     actionButtons.style.display = 'none';
@@ -115,7 +115,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     await loadProjects();
   }
 
-  // Save all edits to Supabase (upload images and update DB)
+  
   async function saveEdits() {
     for (const project of projects) {
       const id = project.id;
@@ -161,17 +161,17 @@ document.addEventListener('DOMContentLoaded', async () => {
     return true;
   }
 
-  // Attach button event listeners
+  
   editBtn.addEventListener('click', enterEditMode);
   saveBtn.addEventListener('click', async () => {
     if (await saveEdits()) await exitEditMode();
   });
   cancelBtn.addEventListener('click', exitEditMode);
 
-  // Initial load of projects data
+  
   await loadProjects();
 
-  // Check if user is signed in and show edit button accordingly
+ 
   const { data: { user } } = await supabaseClient.auth.getUser();
   if (user) {
     editBtn.style.display = 'block';
